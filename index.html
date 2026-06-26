@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Webdesign für kleine Unternehmen die sich professionell präsentieren möchten. Ob Handwerker, Dienstleister, Gesundheitsberufe oder andere Tätikeitsbereiche">
+    <title>bernbern.at</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="#home">[LOGO PLATZHALTER]</a>
+            </div>
+            
+            <nav class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="#about" class="nav-btn">Wer ich bin</a></li>
+                    <li><a href="#services" class="nav-btn">Was ich mache</a></li>
+                    <li><a href="#clients" class="nav-btn">meine Kunden</a></li>
+                    <li><a href="#contact" class="nav-btn">Kontakt</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Hamburger-Symbol mit einer ID versehen -->
+            <div class="hamburger-menu">
+                <a href="javascript:void(0)" class="hamburger-icon" id="hamburgerTrigger" title="Portfolio öffnen">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Vollbild-Portfolio-Overlay -->
+    <div class="portfolio-overlay" id="portfolioOverlay">
+        <!-- Schließen-Button oben rechts im Overlay -->
+        <button class="close-overlay" id="closeOverlay">&times;</button>
+        
+        <div class="overlay-content">
+            <span class="page-badge">Kreative Arbeiten</span>
+            <h2>Mein Portfolio</h2>
+            <div class="section-line"></div>
+            <p class="overlay-intro">Hier sehen Sie eine exklusive Auswahl meiner neuesten Webdesign-Projekte.</p>
+            
+            <!-- Projekte -->
+            <div class="portfolio-grid">
+                <div class="project-card">Projekt 1</div>
+                <div class="project-card">Projekt 2</div>
+                <div class="project-card">Projekt 3</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main-Bereich: Inhalte wechseln elegant über CSS `:target` -->
+    <main class="page-content">
+        
+        <!-- 1. STARTSEITE (Standardansicht) -->
+        <section id="home" class="tab-content default-tab">
+            <div class="hero-content">
+                <h1>Modernes Webdesign für digitale Vorreiter</h1>
+                <p class="subtitle">Ich gestalte emotionale und funktionale Webseiten für ambitionierte Marken.</p>
+                <div class="cta-container">
+                    <a href="#contact" class="cta-button">Projekt starten ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. WER BIN ICH SEITE -->
+        <section id="about" class="tab-content">
+            <div class="content-container">
+                <span class="page-badge">Über Mich</span>
+                <h2>Wer hinter den Designs steckt</h2>
+                <div class="section-line"></div>
+                <p>Ich bin Bernhard Steinhauser, Webdesigner und der Kopf hinter bernbern. Ich brenne für erstklassige Webseiten, die deine Vision im Web Realität werden lassen. Mit einer starken Mischung aus Ehrgeiz, Energie und strategischem Design entwickle ich digitale Auftritte, die deine Marke nachhaltig weiterbringen. Lass uns gemeinsam Großes schaffen.</p>
+            </div>
+        </section>
+
+        <!-- 3. WAS ICH MACHE SEITE -->
+        <section id="services" class="tab-content">
+            <div class="content-container">
+                <span class="page-badge">Leistungen</span>
+                <h2>Was ich mache</h2>
+                <div class="section-line"></div>
+                <p>Ich entwickle nicht nur Webseiten, sondern digitale Erlebnisse. Mein Fokus liegt auf modernster Ästhetik und klaren Strukturen durch durchdachtes UI/UX-Design. Jedes Projekt vereint fehlerfreie technische Umsetzung mit voller Barrierefreiheit und einer von Grund auf optimierten Google-Suche (SEO). Das Ergebnis: Performante, zukunftssichere und für jeden zugängliche Webseiten, die deine Marke stärken.</p>
+            </div>
+        </section>
+
+        <!-- 4. FÜR WEN SEITE -->
+        <section id="clients" class="tab-content">
+            <div class="content-container">
+                <span class="page-badge">Zielgruppe</span>
+                <h2>Wer meine Kundschaft ist</h2>
+                <div class="section-line"></div>
+                <p>Meine Designs sind maßgeschneidert für visionäre Unternehmer, Premium-Dienstleister, Agenturen und kreative Köpfe, die verstehen, dass eine Webseite das wichtigste digitale Aushängeschild eines Unternehmens ist.</p>
+            </div>
+        </section>
+
+        <!-- 5. KONTAKT SEITE -->
+        <section id="contact" class="tab-content">
+            <div class="content-container">
+                <span class="page-badge">Let's Talk</span>
+                <h2>Lassen Sie uns starten</h2>
+                <div class="section-line"></div>
+                <p>Haben Sie ein spannendes Projekt im Kopf? Schreiben Sie mir eine Nachricht oder vernetzen Sie sich direkt über Instagram mit mir.</p>
+            </div>
+        </section>
+
+        <!-- 6. PORTFOLIO (Über Hamburger Symbol erreichbar) -->
+        <section id="portfolio" class="tab-content">
+            <div class="content-container">
+                <span class="page-badge">Arbeiten</span>
+                <h2>Mein Portfolio</h2>
+                <div class="section-line"></div>
+                <p>Hier entsteht in Kürze eine Auswahl meiner neuesten Webdesign-Projekte und kreativen Arbeiten.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer-Bereich -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="#impressum">Impressum</a>
+                <a href="#datenschutz">Datenschutzerklärung</a>
+                <a href="#contact">Kontakt</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="instagram-link">
+                    Instagram ↗
+                </a>
+            </div>
+            <p class="copyright">&copy; 2026 bernbern. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+</body>
+</html>

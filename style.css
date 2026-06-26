@@ -1,0 +1,390 @@
+/* --- Globale Farb- und Designvariablen --- */
+:root {
+    --bg-dark-anthrazit: #1e2530; 
+    --navy-blue: #162447;          
+    --graublau-light: #e4e9f2;     
+    --beige-sand: #dfd3c3;         
+    --white: #ffffff;
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-dark-anthrazit), var(--navy-blue));
+    color: var(--graublau-light);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* --- Header & Navigation --- */
+.main-header {
+    background: rgba(30, 37, 48, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(223, 211, 195, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 20px 0;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.logo a {
+    color: var(--beige-sand);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+}
+
+/* Mittige Navigation mit eleganter Trennlinie links */
+.nav-center {
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    border-left: 1px solid rgba(223, 211, 195, 0.3); 
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+.nav-btn {
+    color: var(--graublau-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+    transition: var(--transition-smooth);
+}
+
+/* Der Unterstreichungs-Effekt (Basis) */
+.nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--beige-sand);
+    transition: var(--transition-smooth);
+}
+
+/* Effekt beim Drüberfahren (Hover) */
+.nav-btn:hover { 
+    color: var(--beige-sand); 
+}
+
+.nav-btn:hover::after { 
+    width: 100%; 
+}
+
+/* NEU: Zustand für den aktuell aktiven Button */
+.nav-btn.active {
+    color: var(--beige-sand);
+    font-weight: 600; /* Leicht fetter für bessere Lesbarkeit */
+}
+
+.nav-btn.active::after {
+    width: 100%; /* Hält die Linie dauerhaft auf 100% Breite */
+}
+
+
+/* Hamburger Symbol */
+.hamburger-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 18px;
+}
+
+.hamburger-icon span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--beige-sand);
+    transition: var(--transition-smooth);
+}
+
+.hamburger-icon:hover span:nth-child(2) { transform: translateX(5px); }
+
+/* --- Single-Page App Logik (Inhaltswechsel ohne Neuladen) --- */
+.page-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    position: relative;
+}
+
+/* Alle Inhalts-Sektionen standardmäßig verstecken */
+.tab-content {
+    display: none; /* Versteckt standardmäßig alle Tabs */
+    width: 100%;
+    max-width: 800px;
+    animation: fadeInTab 0.5s ease-out forwards;
+}
+
+/* Sorgt dafür, dass die Startseite beim ersten Laden sofort da ist */
+#home {
+    display: block;
+}
+
+/* Die Startseite (default-tab) anzeigen, wenn kein Link aktiv ist */
+.default-tab {
+    display: block;
+}
+
+/* Wenn eine Sektion im URL-Link aktiv ist `:target` */
+:target {
+    display: block !important;
+}
+
+/* Blendet die Startseite automatisch aus, sobald ein anderer Tab aktiv ist */
+body:has(:target) .default-tab {
+    display: none;
+}
+
+/* Einblend-Effekt für den Inhaltswechsel */
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Startseiten-Styling (Hero) --- */
+.hero-content {
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: var(--beige-sand);
+    margin-bottom: 40px;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 14px 30px;
+    background: transparent;
+    border: 1px solid var(--beige-sand);
+    color: var(--beige-sand);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.cta-button:hover {
+    background: var(--beige-sand);
+    color: var(--navy-blue);
+    box-shadow: 0 10px 20px rgba(223, 211, 195, 0.1);
+}
+
+/* --- Unterseiten-Boxen Styling --- */
+.content-container {
+    text-align: center;
+    padding: 50px 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(224, 233, 242, 0.06);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.page-badge {
+    color: var(--beige-sand);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.content-container h2 {
+    font-size: 2.6rem;
+    color: var(--white);
+    margin-bottom: 15px;
+}
+
+.section-line {
+    width: 60px;
+    height: 2px;
+    background-color: var(--beige-sand);
+    margin: 0 auto 35px auto;
+}
+
+.content-container p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(228, 233, 242, 0.85);
+}
+
+/* --- Footer --- */
+.main-footer {
+    background: #12161d;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(223, 211, 195, 0.05);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-links { display: flex; gap: 25px; }
+.footer-links a, .instagram-link {
+    color: rgba(228, 233, 242, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+.footer-links a:hover, .instagram-link:hover { color: var(--beige-sand); }
+.instagram-link { color: var(--beige-sand); font-weight: 500; }
+.copyright { font-size: 0.8rem; color: rgba(228, 233, 242, 0.3); }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .nav-center { display: none; }
+    .hero-content h1 { font-size: 2.2rem; }
+}
+/* --- Hamburger Menü "X" Animation --- */
+.hamburger-icon.is-active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.hamburger-icon.is-active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+.hamburger-icon.is-active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* --- Portfolio Overlay --- */
+.portfolio-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(22, 36, 71, 0.98); /* Edles Navy Blau mit minimaler Transparenz */
+    z-index: 2000; /* Liegt über allem */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Startzustand: Unsichtbar und nach oben verschoben */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Wenn das Overlay geöffnet wird */
+.portfolio-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Schließen Button (X) im Overlay */
+.close-overlay {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    background: none;
+    border: none;
+    color: var(--beige-sand);
+    font-size: 3rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.close-overlay:hover {
+    color: var(--white);
+    transform: rotate(90deg);
+}
+
+/* Inhalt im Overlay */
+.overlay-content {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+}
+
+.overlay-intro {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    color: rgba(228, 233, 242, 0.8);
+}
+
+/* Vorschau-Raster für Projekte */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(223, 211, 195, 0.1);
+    padding: 60px 20px;
+    border-radius: 8px;
+    color: var(--graublau-light);
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: scale(1.03);
+    border-color: var(--beige-sand);
+    box-shadow: 0 10px 25px rgba(223, 211, 195, 0.05);
+}
+
+/* Verhindert das Scrollen im Hintergrund bei offenem Overlay */
+body.no-scroll {
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr; /* Stapelt Projekte auf dem Handy */
+    }
+}
+
